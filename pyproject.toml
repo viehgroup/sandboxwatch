@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sandboxwatch"
+version = "0.1.0"
+description = "AI Agent Sandbox, DevContainer & Docker Security Auditor (CVE-2026-136998) by VIEH Security."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "VIEH Security", email = "security@viehgroup.com"}
+]
+keywords = [
+    "docker",
+    "devcontainer",
+    "sandbox",
+    "ai-security",
+    "cve-2026-136998",
+    "container-security",
+    "devsecops",
+    "sarif",
+    "vieh-security"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+sandboxwatch = "sandboxwatch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/viehgroup/sandboxwatch"
+Repository = "https://github.com/viehgroup/sandboxwatch"
+Issues = "https://github.com/viehgroup/sandboxwatch/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
